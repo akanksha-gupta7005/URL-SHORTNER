@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>URL Shortner Application</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>URL Shortner : ShortLY</h1>
+      <input type="text" id="longUrl" placeholder="Enter URL Here" />
+      <button id="short">Short</button>
+      <a id="shortUrl"></a>
+
+       <button id="copyBtn">Copy URL</button>
+    </div>
+    <div class="sidebar-right">
+
+  <h3>
+    My URLs
+    (<span id="urlCount">0</span>)
+  </h3>
+
+  <div id="userUrls"></div>
+
+</div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
