@@ -6,7 +6,7 @@ import { connectDB } from "./db.js";
 import urlRoutes from "./urlRoutes.js";
 
 import bcrypt from "bcryptjs";
-import User from "./User.js";
+import User from "./user.js";
 
 dotenv.config();
 
