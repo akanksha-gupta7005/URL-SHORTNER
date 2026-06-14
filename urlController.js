@@ -2,7 +2,6 @@ import { nanoid } from "nanoid";
 import Url from "./Url.js";
 
 export async function getUserUrls(req, res) {
-
   const { email } = req.params;
 
   const urls = await Url.find({ email });
@@ -11,17 +10,16 @@ export async function getUserUrls(req, res) {
 }
 
 export async function shortenUrl(req, res) {
-
   const { longUrl, email } = req.body;
 
   const existingUrl = await Url.findOne({
     longUrl,
-    email
+    email,
   });
 
   if (existingUrl) {
     return res.status(200).json({
-      shortUrl: `http://localhost:1234/url/${existingUrl.shortCode}`
+      shortUrl: `${req.protocol}://${req.get("host")}/url/${existingUrl.shortCode}`,
     });
   }
 
@@ -36,7 +34,7 @@ export async function shortenUrl(req, res) {
   await url.save();
 
   res.status(201).json({
-    shortUrl: `http://localhost:1234/url/${shortCode}`,
+    shortUrl: `${req.protocol}://${req.get("host")}/url/${shortCode}`,
   });
 }
 
@@ -55,4 +53,3 @@ export async function redirectUrl(req, res) {
 
   res.redirect(doc.longUrl);
 }
-
